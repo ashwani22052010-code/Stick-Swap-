@@ -1,0 +1,80 @@
+{
+  "name": "cartoon_guy",
+  "ref_torso": 205,
+  "parts": {
+    "torso": {
+      "img": "torso.png",
+      "from": [
+        70,
+        20
+      ],
+      "to": [
+        70,
+        225
+      ]
+    },
+    "head": {
+      "img": "head.png",
+      "from": [
+        85,
+        185
+      ],
+      "to": [
+        85,
+        23
+      ]
+    },
+    "upper_arm": {
+      "img": "upper_arm.png",
+      "from": [
+        23,
+        23
+      ],
+      "to": [
+        23,
+        107
+      ]
+    },
+    "lower_arm": {
+      "img": "lower_arm.png",
+      "from": [
+        20,
+        20
+      ],
+      "to": [
+        20,
+        110
+      ]
+    },
+    "thigh": {
+      "img": "thigh.png",
+      "from": [
+        28,
+        28
+      ],
+      "to": [
+        28,
+        122
+      ]
+    },
+    "shin": {
+      "img": "shin.png",
+      "from": [
+        25,
+        25
+      ],
+      "to": [
+        25,
+        125
+      ]
+    }
+  },
+  "order": [
+    "thigh",
+    "shin",
+    "torso",
+    "upper_arm",
+    "lower_arm",
+    "head"
+  ]
+}

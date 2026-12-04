@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+tests/out/
+*.mp4
+*.mov
+*_poses.json
+poses.json
+who_is_who.png

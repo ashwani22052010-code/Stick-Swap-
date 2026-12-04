@@ -1,0 +1,5 @@
+opencv-python>=4.8
+numpy
+rtmlib
+onnxruntime-gpu   # or onnxruntime on CPU-only machines
+mediapipe>=0.10   # optional fallback backend
