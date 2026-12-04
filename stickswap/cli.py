@@ -5,6 +5,7 @@
   python -m stickswap ids   poses.json -o who_is_who.png
   python -m stickswap render poses.json -o out.mp4 --cast "1=stick_ninja" --bg sketch
   python -m stickswap characters
+  python -m stickswap make-character my_photo.jpg --name ashu [--style toon]
 """
 from __future__ import annotations
 
@@ -64,9 +65,25 @@ def main(argv=None):
 
     sub.add_parser("characters", help="list available characters")
 
+    m = sub.add_parser("make-character", help="your photo -> your own character pack")
+    m.add_argument("photo")
+    m.add_argument("--name", required=True, help="character name, used in --cast")
+    m.add_argument("--style", default="real", choices=["real", "toon"])
+    m.add_argument("--seg", default="auto", choices=["auto", "rembg", "grabcut"],
+                   help="background removal method")
+    m.add_argument("--outline", type=int, default=None, help="outline px (0 = none)")
+    m.add_argument("--keypoints", default=None, help="optional JSON with 17x3 keypoints")
+    m.add_argument("--backend", default="rtmlib", choices=["rtmlib", "mediapipe"])
+    m.add_argument("--device", default="cuda")
+
     a = ap.parse_args(argv)
     if a.cmd == "characters":
         print("\n".join(list_characters()))
+        return
+    if a.cmd == "make-character":
+        from .make_character import make_character
+        make_character(a.photo, a.name, keypoints=a.keypoints, backend=a.backend, device=a.device,
+                       seg=a.seg, style=a.style, outline=a.outline)
         return
     if a.cmd == "ids":
         print("Saved", preview_ids(a.poses, a.out, a.video))

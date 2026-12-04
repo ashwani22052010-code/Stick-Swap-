@@ -23,7 +23,18 @@ real video ──► pose extraction ──► tracking + re-ID ──► smooth
 ## Built-in characters
 `stick`, `stick_white`, `stick_red`, `stick_ninja`, `stick_cap`, `blob`, `blob_green`, `ninja`, `robot`, aur PNG cutout character `cartoon_guy`.
 
-## Apna character banao (cutout pack)
+## Apni photo se apna character ⭐
+Video ke kisi bhi insaan ki jagah **tum** aa jaoge: wahi movement, tumhara poora look.
+```bash
+python -m stickswap make-character my_photo.jpg --name ashu            # asli photo look
+python -m stickswap make-character my_photo.jpg --name ashu_toon --style toon   # cartoon look
+python -m stickswap render poses.json -o out.mp4 --video input.mp4 --cast "1=ashu"
+```
+Photo tips: sir se pair tak, seedha khade, camera ki taraf, haath body se thoda door (A-pose), saaf background. Transparent PNG (phone ka "subject cut-out") sabse best. `characters/packs/ashu/_parts_preview.jpg` mein dikhta hai ki body ke kaun se hisse kaise kate.
+
+Limit: character ek hi (front) photo se banta hai, isliye jab video wala insaan side ya peeche mude tab bhi front wala look dikhega (paper-doll style).
+
+## Apna character banao (cutout pack, hand-drawn)
 `characters/packs/<naam>/` folder banao, usme body parts ki PNG files (transparent) daalo: `head`, `torso`, `upper_arm`, `lower_arm`, `thigh`, `shin`. Saath mein `character.json` rakho jisme har part ke do anchor points hon (`from` → `to`, bone ki line par). Example ke liye `tools/make_demo_pack.py` aur `characters/packs/cartoon_guy` dekho. Folder ka naam hi character ka naam hai: `--cast "1=<naam>"`.
 
 ## Chalana: Google Colab (recommended, free GPU)
@@ -52,6 +63,7 @@ Synthetic video + fake detector se tracking, scene-cut re-ID, smoothing, saare b
 
 ## Roadmap
 - [x] **Phase 1**: pose → stick, multi-person tracking, re-ID, character switch, backgrounds, audio
+- [x] **Photo → apna character** (real / toon)
 - [ ] **Phase 2**: better re-ID (appearance embeddings), manual ID merge/fix
 - [ ] **Phase 3**: face expressions (muh khulna/aankh band), hand fingers, lip-sync from audio
 - [ ] **Phase 4**: proper person segmentation (clean background), objects → icons
